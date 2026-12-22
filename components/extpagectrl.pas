@@ -638,6 +638,17 @@ begin
 
   FPageIndex := AValue;
 
+  // Move the tab first, a resize below would restore the old one
+  if not FIsSyncing then
+  begin
+    FIsSyncing := True;
+    try
+      TabIndex := AValue;
+    finally
+      FIsSyncing := False;
+    end;
+  end;
+
   LayoutPages;
 
   // Show the new page and re-include it in the design-time page list
@@ -648,16 +659,6 @@ begin
     NewPage.Visible := True;
     NewPage.ControlStyle := NewPage.ControlStyle - [csNoDesignVisible];
     NewPage.Align := alClient;
-  end;
-
-  if not FIsSyncing then
-  begin
-    FIsSyncing := True;
-    try
-      TabIndex := AValue;
-    finally
-      FIsSyncing := False;
-    end;
   end;
 
   Invalidate;
