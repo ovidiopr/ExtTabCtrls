@@ -3865,6 +3865,7 @@ begin
   FTabs := TExtTabs.Create(Self);
   FTabIndex := -1;
   FTabStyle := etsFlat;
+  FStyleOptions.ShowStripLine := True;
   FTabPosition := etpTop;
   FTabSize := GetScale(cDefaultTabSize);
   FTabOptions := [etoActivateNewTab, etoShowCloseButton, etoShowAddButton,
